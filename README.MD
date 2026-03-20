@@ -1,95 +1,93 @@
-🛡️ CyberShield Academy
-CyberShield Academy is a comprehensive Security Awareness & Phishing Simulation platform. It gamifies cybersecurity training by providing a simulated desktop environment where users encounter real-world attack vectors, from deceptive emails to sophisticated multi-step social engineering schemes.
+# 🛡️ CyberShield Academy
 
-🚀 Tech Stack
-Backend: Spring Boot 3.2, Java 21, Spring Security (JWT + Redis)
+**CyberShield Academy** is a specialized Security Awareness & Phishing Simulation platform. It provides a gamified desktop environment where users encounter real-world cyber threats—ranging from deceptive emails to sophisticated multi-step social engineering schemes—to evaluate and improve their **User Risk Profile**.
 
-API Gateway: Spring Cloud Gateway
+---
 
-Frontend: HTML5, CSS3, JavaScript (Vanilla), Chart.js
+## 🚀 Tech Stack
 
-Database: PostgreSQL 15, Redis 7
+- **Backend:** Spring Boot 3.2 (Java 21), Spring Security (JWT + Redis)
+- **API Gateway:** Spring Cloud Gateway
+- **Frontend:** HTML5, CSS3, Vanilla JavaScript, Chart.js
+- **Database:** PostgreSQL 15, Redis 7
+- **DevOps:** Docker, Docker Compose
 
-DevOps: Docker, Docker Compose
+---
 
-📋 System Requirements
-Docker Desktop (Recommended for full stack)
+## 📋 System Requirements
 
-JDK 21
+- **Docker Desktop** (Recommended for full stack deployment)
+- **JDK 21**
+- **Node.js** (v18 or higher)
+- **Git**
 
-Node.js (v18+)
+---
 
-Git
+## ⚙️ Setup and Installation
 
-⚙️ Installation & Setup
 Follow these steps in order to launch the entire ecosystem.
 
-1. Clone the Repository
-Bash
+### 1. Clone the Repository
+```bash
 git clone <your-repo-url>
 cd CyberShield-Academy
-2. Launch with Docker Compose (Full Stack)
-The easiest way to run the project is using Docker Compose, which orchestrates the Database, Redis, Gateway, Backend, and Frontend.
+```
 
-Bash
-# Build and start all containers
+### 2. Launch with Docker Compose
+This is the fastest way to start the Database, Redis, Gateway, Backend, and Frontend simultaneously.
+
+```bash
+# Build and start all containers in detached mode
 docker-compose up --build -d
 
-# Check status to ensure all services are healthy
+# Verify that all services are running
 docker-compose ps
-🖥️ Frontend: Available at http://localhost:3000
+```
 
-🛰️ API Gateway: Running at http://localhost:8000
+> 🌐 **Frontend:** `http://localhost:3000`  
+> 🛰️ **API Gateway:** `http://localhost:8000`  
+> 📚 **Swagger UI:** `http://localhost:8080/swagger-ui.html`
 
-📚 Swagger UI: Accessible at http://localhost:8080/swagger-ui.html
+### 3. Manual Execution (For Development)
 
-3. Running Services Locally (For Development)
-If you prefer running components individually for debugging:
-
-A. Start Infrastructure (DB & Redis)
-Bash
+**A. Start Infrastructure:**
+```bash
 docker-compose up -d db redis
-B. Run Backend
-Bash
-cd cybershield
-# For Windows
-./gradlew.bat bootRun
-# For macOS/Linux
+```
+
+**B. Run Backend & Gateway:**
+```bash
+# In /cybershield or /gateway directory
 ./gradlew bootRun
-C. Run API Gateway
-Bash
-cd gateway
-./gradlew bootRun
-🛡️ Training Scenario & Risk Assessment
-The system evaluates users based on their interaction with simulated threats.
+```
 
-1. Attack Vectors
-Spear Phishing: Highly targeted emails using spoofed identities.
+---
 
-Social Engineering: Multi-step traps involving Zalo/Instant Messaging mồi (lures).
+## 🛡️ Attack Vectors & Risk Assessment
 
-In-app Browser Simulation: Fake landing pages (Google, Microsoft, Banking) to test URL scrutiny.
+The system evaluates users based on their interactions with various simulated threats:
 
-Quishing: Malicious QR codes leading to credential theft pages.
+| Attack Vector | Description | Key Red Flags |
+| :--- | :--- | :--- |
+| **Spear Phishing** | Highly targeted emails from spoofed identities. | Suspicious sender domains (e.g., .net vs .com). |
+| **Social Engineering** | Multi-step traps starting from Zalo/IM lures. | Urgent tone and unusual requests from "managers". |
+| **In-app Browser** | Simulated landing pages for credential theft. | Typosquatting in the fake address bar. |
+| **Quishing** | Malicious QR codes leading to fake login portals. | Requests for sensitive info after scanning. |
 
-2. User Risk Profile (URP) Indicators
-After each session, the AI provides feedback based on:
+### 📈 User Risk Profile (URP) Indicators
+After each session, the system analyzes:
+* **Detection Speed:** Response time vs. accuracy.
+* **Data Leakage:** Whether Passwords or OTPs were submitted.
+* **Vigilance Level:** Ability to spot technical inconsistencies.
 
-Detection Speed: How quickly a threat was identified vs. acted upon.
+---
 
-Data Leakage: Whether sensitive info (Passwords/OTP) was submitted to fake sites.
+## 🗄️ Database Access
 
-URL Vigilance: Ability to spot "Typosquatting" or malicious domains.
+Manage scenarios and analyze user logs directly via PostgreSQL.
 
-📈 Database Management (Admin Access)
-You can manage scenarios and view user logs directly via PostgreSQL.
+- **Host:** `localhost` | **Port:** `5432`
+- **User:** `admin` | **Pass:** `password123`
+- **DB Name:** `cybershield`
 
-Host: localhost
-
-Port: 5432
-
-Username: admin
-
-Password: password123
-
-Database: cybershield
+---
